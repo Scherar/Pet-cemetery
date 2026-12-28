@@ -11,13 +11,20 @@ export default async function Home() {
   const u = await currentUser();
   const pins = pinsFor(publicGraves(), () => ({ isOwner: false, isAdmin: false }));
   return (
-    <div className="space-y-6">
-      <section className="py-4">
-        <h1 className="font-serif text-3xl sm:text-4xl">{de.tagline}</h1>
-        <p className="mt-2 max-w-2xl text-[var(--muted)]">Ein stiller Garten mit Wegen, Bäumen und einem Bach. Jedes Tier hat hier seinen Platz – mit Bildern, Worten und einer Kerze am Todestag.</p>
-        {!u && <p className="mt-4"><Link className="btn" href="/registrieren">Gedenkort anlegen</Link></p>}
+    <div className="space-y-10">
+      <section className="mx-auto max-w-3xl pt-8 text-center">
+        <div className="eyebrow">Virtueller Gedenkort</div>
+        <h1 className="mt-5 font-serif text-5xl leading-[1.04] sm:text-7xl">{de.tagline}</h1>
+        <p className="mx-auto mt-6 max-w-md text-lg text-[var(--muted)]">Bilder, Worte und eine Kerze am Todestag. Ohne Eile.</p>
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          {u ? <Link className="btn" href="/konto">Mein Bereich</Link> : <Link className="btn" href="/registrieren">Gedenkort anlegen</Link>}
+          <a className="lnk" href="#friedhof">Friedhof ansehen →</a>
+        </p>
       </section>
-      <Cemetery pins={pins} />
+      <section id="friedhof" aria-label="Friedhof"><Cemetery pins={pins} /></section>
+      <ul className="mx-auto grid max-w-3xl gap-6 text-sm text-[var(--muted)] sm:grid-cols-3">
+        <li className="hr pt-3">Bilder und Videos</li><li className="hr pt-3">Rückblick mit Musik</li><li className="hr pt-3">Erinnerung am Todestag</li>
+      </ul>
     </div>
   );
 }

@@ -18,6 +18,10 @@ npm run dev                  # http://localhost:3000
 - Admin-Zugang (Prüfung von Bildern/Videos): E-Mail in `ADMIN_EMAILS` eintragen, dann dort registrieren.
 - Daten: SQLite unter `data/`, Uploads unter `storage/` (beides nicht im Repo). Für den Livebetrieb Postgres und S3-kompatiblen Speicher vorsehen (Tausch in `src/server/db.ts` und `src/server/storage.ts`).
 
+## Gestaltung
+
+„Calm“: dunkles Tannengrün, Mint-Akzent, Cormorant Garamond und Jost (lokal ausgeliefert, kein Google-Abruf). Alle Farben und Schriften stehen als Variablen oben in `src/app/globals.css`.
+
 ## Befehle
 
 | Befehl | Zweck |

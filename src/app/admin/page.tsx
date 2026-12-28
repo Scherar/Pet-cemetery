@@ -24,8 +24,8 @@ export default async function Page() {
           <li key={m.id} className="card flex flex-wrap items-start gap-4 p-4">
             {m.kind === 'image'
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={`/api/media/${m.id}`} alt="" className="h-28 w-28 rounded-lg object-cover" />
-              : <video src={`/api/media/${m.id}`} controls className="h-28 rounded-lg" />}
+              ? <img src={`/api/media/${m.id}`} alt="" className="h-28 w-28 rounded-[10px] object-cover" />
+              : <video src={`/api/media/${m.id}`} controls className="h-28 rounded-[10px]" />}
             <div className="flex-1 space-y-2">
               <p><strong>{m.name}</strong> · {m.status === 'pending' ? de.upload.pending : m.status === 'approved' ? 'Freigegeben' : de.upload.disabled}{m.mod_reason ? ` – ${m.mod_reason}` : ''}</p>
               <form action={moderate} className="flex flex-wrap gap-2"><input type="hidden" name="media" value={m.id} />

@@ -99,7 +99,8 @@ Pro Grab, vom Kunden einstellbar:
 - **Pins**: rund, Hauptbild als Avatar, weißer Rand, weicher Schatten, leichte Skalierung bei Hover/Fokus, Pin-Cluster bei geringem Zoom vermeiden (feste Plätze lösen das).
 - **Grabkarte**: Bottom-Sheet mobil, Seitenpanel/Modal am Desktop, Schließen per Geste, Esc und Button.
 - Mobile first. Touch-Ziele ≥ 44 px. Schriften serifenbetont-warm für Texte, klare Sans für UI (**[ENTSCHEIDUNG]** Schriftwahl).
-- Farbwelt, Logo, Name der Marke: **[PLATZHALTER – vom Auftraggeber ergänzen]**.
+- **Gestaltung „Calm“ (entschieden):** dunkles Tannengrün als Grund (`#0f2320`), feine Linien, Mint (`#7dd4c0`) als einziger Akzent, warme Kerzenflamme als einzige warme Farbe; Schriften Cormorant Garamond (Worte, Namen) und Jost (Bedienung), selbst gehostet über `@fontsource` (keine Anfragen an Google). Variablen in `src/app/globals.css`. Orientierung: calmsides.com; Entwurf: `outputs/haustierfriedhof/gestaltungsvorschlag_calm_v1/`.
+- Logo und Name der Marke: **[PLATZHALTER – vom Auftraggeber ergänzen]**.
 - Animationen sparsam (Bach, Blätter, Kerze), alles abschaltbar über `prefers-reduced-motion`.
 - Barrierefreiheit: WCAG 2.1 AA als Ziel. Pins sind echte Buttons mit Namen als Label, Tastaturnavigation über alle Gräber, Fokus sichtbar, Alt-Texte für Galeriebilder (Kunde kann sie pflegen), ausreichend Kontrast.
 - Sprache der Oberfläche: Deutsch. Texte in Sprachdateien (i18n-fähig), nicht fest im Code.

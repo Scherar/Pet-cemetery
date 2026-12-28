@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
   return (
     <div className="mx-auto max-w-xl space-y-5 pt-4">
       <h1 className="font-serif text-3xl">Abo</h1>
-      {sp.fehler && <p role="alert" className="text-red-700">{sp.fehler}</p>}
+      {sp.fehler && <p role="alert" className="err">{sp.fehler}</p>}
       {sp.gekuendigt && <p role="status" className="card p-3">Ihr Abo ist gekündigt. Der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen.</p>}
       {!paypalConfigured() && <p className="card p-3 text-sm">Test-Modus: PayPal ist noch nicht eingerichtet. Die Buchung wird nur simuliert.</p>}
       {sub.status === 'payment_failed' && <p role="alert" className="card p-3">Die letzte Zahlung ist fehlgeschlagen. Bitte prüfen Sie Ihre Zahlungsart bei PayPal.</p>}

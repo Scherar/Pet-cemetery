@@ -13,6 +13,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Gedenkort bearbeiten' };
 
 const modLabel = { pending: de.upload.pending, approved: 'Freigegeben', disabled: de.upload.disabled } as const;
+const modClass = { pending: 'wait', approved: 'ok', disabled: 'off' } as const;
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ fehler?: string; ok?: string }> }) {
   const u = await currentUser();
@@ -29,7 +30,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <div className="mx-auto max-w-2xl space-y-6 pt-4">
       <div className="flex items-center justify-between"><h1 className="font-serif text-3xl">{g.name}</h1>
         <Link className="underline" href="/konto">Zurück</Link></div>
-      {sp.fehler && <p role="alert" className="text-red-700">{sp.fehler}</p>}
+      {sp.fehler && <p role="alert" className="err">{sp.fehler}</p>}
       {sp.ok && <p role="status" className="card p-3">{sp.ok === 'bestaetigung' ? 'Bitte bestätigen Sie die Erinnerung über den Link in der E-Mail.' : 'Gespeichert.'}</p>}
       {!access && <p role="alert" className="card p-3">{de.abo.noAccess} <Link className="underline" href="/konto/abo">Abo abschließen</Link></p>}
       {g.deactivated ? <p role="alert" className="card p-3">Dieser Gedenkort wurde vom Team deaktiviert. Bitte wenden Sie sich an uns.</p> : null}
@@ -53,10 +54,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <li key={m.id} className="flex flex-wrap items-start gap-3 border-t border-[var(--line)] pt-3">
               {m.kind === 'image'
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={`/api/media/${m.id}?v=pin&t=${g.share_token}`} alt="" className="h-16 w-16 rounded-lg object-cover" />
-                : <span className="grid h-16 w-16 place-items-center rounded-lg bg-black/10 text-xs">Video</span>}
+                ? <img src={`/api/media/${m.id}?v=pin&t=${g.share_token}`} alt="" className="h-16 w-16 rounded-[10px] border border-[var(--line)] object-cover" />
+                : <span className="grid h-16 w-16 place-items-center rounded-[10px] border border-[var(--line)] text-xs text-[var(--muted)]">Video</span>}
               <div className="flex-1 space-y-2">
-                <p className="text-sm"><strong>{modLabel[m.status]}</strong>{m.status === 'disabled' && m.mod_reason ? ` – ${m.mod_reason}` : ''}{g.main_media_id === m.id ? ' · Hauptbild' : ''}</p>
+                <p className="text-sm"><span className={`pill ${modClass[m.status]}`}>{modLabel[m.status]}</span>{m.status === 'disabled' && m.mod_reason ? ` – ${m.mod_reason}` : ''}{g.main_media_id === m.id ? ' · Hauptbild' : ''}</p>
                 <form action={saveAlt} className="flex flex-wrap gap-2"><input type="hidden" name="media" value={m.id} />
                   <input name="caption" defaultValue={m.caption ?? ''} placeholder="Unterschrift" aria-label="Unterschrift" className="field max-w-[12rem]" />
                   <input name="alt" defaultValue={m.alt ?? ''} placeholder="Bildbeschreibung (Alt-Text)" aria-label="Bildbeschreibung" className="field max-w-[14rem]" />

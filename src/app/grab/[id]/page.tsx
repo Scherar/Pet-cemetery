@@ -35,11 +35,11 @@ export default async function Page(p: Props) {
   const { gemeldet } = await p.searchParams;
   const url = `${appUrl()}/grab/${d!.g.id}${d!.t ? `?t=${d!.t}` : ''}`;
   return (
-    <div className="card mx-auto mt-6 max-w-xl space-y-5 p-6">
-      <GraveCard card={d!.card} candle={isCandleActive(d!.g.death_date, new Date())} token={d!.t} />
-      <ShareButtons url={url} title={`Gedenkort für ${d!.card.name}`} />
-      <details className="text-sm"><summary className="cursor-pointer">Inhalt melden</summary>
-        <form action={reportGrave} className="mt-2 space-y-2"><input type="hidden" name="id" value={d!.g.id} /><input type="hidden" name="t" value={d!.t ?? ''} />
+    <div className="mx-auto mt-4 max-w-2xl space-y-8">
+      <GraveCard card={d!.card} candle={isCandleActive(d!.g.death_date, new Date())} token={d!.t} variant="page" />
+      <div className="flex justify-center"><ShareButtons url={url} title={`Gedenkort für ${d!.card.name}`} /></div>
+      <details className="hr pt-4 text-center text-sm text-[var(--muted)]"><summary className="cursor-pointer">Inhalt melden</summary>
+        <form action={reportGrave} className="mx-auto mt-3 max-w-md space-y-2 text-left"><input type="hidden" name="id" value={d!.g.id} /><input type="hidden" name="t" value={d!.t ?? ''} />
           <label htmlFor="reason">Was ist Ihnen aufgefallen?</label><textarea id="reason" name="reason" required maxLength={500} className="field" /><button className="btn btn-quiet">Absenden</button></form>
         {gemeldet && <p role="status" className="mt-2">Danke, wir schauen uns das an.</p>}</details>
     </div>

@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   return (
     <form action={setNewPassword} className="card mx-auto mt-6 max-w-sm space-y-4 p-6">
       <h1 className="font-serif text-2xl">Neues Passwort vergeben</h1>
-      {fehler && <p role="alert" className="text-red-700">{fehler}</p>}
+      {fehler && <p role="alert" className="err">{fehler}</p>}
       <input type="hidden" name="token" value={token} />
       <div><label htmlFor="pw">Neues Passwort (mindestens 10 Zeichen)</label><input id="pw" name="pw" type="password" required minLength={10} autoComplete="new-password" className="field" /></div>
       <div><label htmlFor="pw2">Passwort wiederholen</label><input id="pw2" name="pw2" type="password" required minLength={10} autoComplete="new-password" className="field" /></div>
