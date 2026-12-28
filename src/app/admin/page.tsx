@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { currentUser } from '@/server/auth';
 import { all } from '@/server/db';
-import { moderate, deactivateGrave } from '@/app/actions';
+import { moderate, deactivateGrave, demoCreate, demoRemove } from '@/app/actions';
+import { demoGraveCount } from '@/server/demo';
 import { de } from '@/i18n/de';
 
 export const dynamic = 'force-dynamic';
@@ -9,12 +10,14 @@ export const metadata = { title: 'Prüfung', robots: { index: false } };
 
 interface Item { id: number; grave_id: number; kind: string; status: string; mod_reason: string | null; caption: string | null; name: string; deactivated: number }
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
+  const { demo } = await searchParams;
   const u = await currentUser();
   if (!u?.isAdmin) notFound();
   const items = all<Item>(`SELECT m.id, m.grave_id, m.kind, m.status, m.mod_reason, m.caption, g.name, g.deactivated
     FROM media m JOIN graves g ON g.id = m.grave_id ORDER BY CASE m.status WHEN 'pending' THEN 0 ELSE 1 END, m.id DESC LIMIT 200`);
   const reports = all<{ id: number; grave_id: number; reason: string; at: string }>('SELECT * FROM reports ORDER BY id DESC LIMIT 50');
+  const demoCount = demoGraveCount();
   return (
     <div className="space-y-6 pt-4">
       <h1 className="font-serif text-3xl">Prüfung</h1>
@@ -37,6 +40,16 @@ export default async function Page() {
         ))}
         {items.length === 0 && <li className="text-[var(--muted)]">Keine Dateien.</li>}
       </ul>
+      <section className="card space-y-3 p-5">
+        <h2 className="font-serif text-2xl">Demo-Daten</h2>
+        <p className="text-sm text-[var(--muted)]">Legt 12 Beispiel-Gedenkorte mit Platzhalterbildern an, damit die Friedhofsübersicht nicht leer ist. Rex hat heute den Todestag und zeigt die Kerze. Das Demo-Konto ist nicht anmeldbar. Zum Livegang bitte entfernen.</p>
+        {demo && <p role="status" className="text-sm">{demo === 'angelegt' ? 'Demo-Daten sind angelegt.' : 'Demo-Daten wurden entfernt.'}</p>}
+        <p className="text-sm">Aktuell: {demoCount > 0 ? `${demoCount} Demo-Gedenkorte vorhanden` : 'keine Demo-Daten'}</p>
+        <div className="flex flex-wrap gap-3">
+          <form action={demoCreate}><button className="btn">{demoCount > 0 ? 'Demo-Daten neu anlegen' : 'Demo-Daten anlegen'}</button></form>
+          {demoCount > 0 && <form action={demoRemove}><button className="btn btn-quiet">Demo-Daten entfernen</button></form>}
+        </div>
+      </section>
       <section><h2 className="font-serif text-2xl">Meldungen</h2>
         <ul className="mt-2 space-y-2">{reports.map((r) => (
           <li key={r.id} className="card p-3"><p>Gedenkort {r.grave_id}: {r.reason}</p>

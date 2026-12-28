@@ -12,6 +12,7 @@ import { PLANS, type PlanId } from '@/lib/config';
 import { sendMail } from '@/server/mail';
 import { sendVerification } from '@/server/verify';
 import { cancelContract } from '@/server/cancel';
+import { createDemoData, removeDemoData } from '@/server/demo';
 import { sendPasswordReset, consumeReset, resetTokenValid } from '@/server/reset';
 import { appUrl } from '@/server/paypal';
 
@@ -227,6 +228,18 @@ export async function moderate(f: FormData) {
   const action = z.enum(['approved', 'disabled', 'pending']).parse(str(f, 'action'));
   setModeration(m!, action, admin.id, str(f, 'reason'));
   redirect('/admin');
+}
+
+export async function demoCreate() {
+  await requireAdmin();
+  await createDemoData();
+  redirect('/admin?demo=angelegt');
+}
+
+export async function demoRemove() {
+  await requireAdmin();
+  await removeDemoData();
+  redirect('/admin?demo=entfernt');
 }
 
 export async function deactivateGrave(f: FormData) {
